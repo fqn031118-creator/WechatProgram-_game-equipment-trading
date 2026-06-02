@@ -1,0 +1,115 @@
+<view class="page-shell">
+  <view class="topbar">
+    <view class="icon-button"><text class="icon">⌕</text></view>
+    <view class="topbar-center">EXCHANGE</view>
+    <view class="icon-button"><text class="icon">◔</text></view>
+  </view>
+
+  <scroll-view scroll-y enable-flex class="page-scroll">
+    <view class="page-body with-tabbar">
+      <view class="card hero-card">
+        <view class="hero-visual">
+          <view class="hero-overlay"></view>
+          <view class="hero-copy">
+            <view class="eyebrow accent">实时鉴定引擎 {{dashboard.hero.version}}</view>
+            <view class="title-hero">{{dashboard.hero.titleTop}}</view>
+            <view class="title-hero"><text class="accent">{{dashboard.hero.titleAccent}}</text>{{dashboard.hero.titleBottom}}</view>
+          </view>
+        </view>
+        <view class="page-body">
+          <view class="primary-button wide-button" data-route="appraise" bindtap="goTo">⊕ 立即鉴定装备</view>
+        </view>
+      </view>
+
+      <view class="section-block">
+        <view class="section-head">
+          <text class="section-title">热门资产</text>
+          <text class="link-button" data-route="market" bindtap="goTo">查看全部</text>
+        </view>
+        <scroll-view scroll-x enable-flex class="asset-strip">
+          <view class="asset-strip-row">
+            <block wx:for="{{dashboard.hotAssets}}" wx:key="id">
+              <view class="asset-card asset-card-wide" data-id="{{item.id}}" bindtap="openDetail">
+                <view class="asset-media">
+                  <image wx:if="{{item.imageUrl}}" class="card-image card-image-contain" src="{{item.imageUrl}}" mode="aspectFit" lazy-load="true"></image>
+                  <view wx:else class="{{item.imageKey === 'dragon' ? 'media-dragon' : item.imageKey === 'knife' ? 'media-knife' : 'media-howl'}}"></view>
+                  <text class="badge purple">{{item.rarity}}</text>
+                </view>
+                <view class="asset-title">{{item.name}}</view>
+                <view class="mono muted" style="margin-top:10rpx;">{{item.subtitle}}</view>
+                <view class="asset-meta">
+                  <text class="price">${{item.price}}</text>
+                  <text class="mono muted">{{item.change_text}}</text>
+                </view>
+              </view>
+            </block>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view class="section-block">
+        <view class="section-head">
+          <text class="section-title">市场行情</text>
+        </view>
+        <view class="market-panel">
+          <view class="market-summary">
+            <view>
+              <view class="label">综合指数</view>
+              <view class="title-md">{{dashboard.market.category}}</view>
+            </view>
+            <view style="text-align:right;">
+              <view class="price" style="font-size:48rpx;">{{dashboard.market.change >= 0 ? '+' : ''}}{{dashboard.market.change}}%</view>
+              <view class="muted">{{dashboard.market.period}}</view>
+            </view>
+          </view>
+          <view class="chart-bars">
+            <block wx:for="{{dashboard.market.chart}}" wx:key="label">
+              <view class="chart-bar-wrap">
+                <view class="chart-bar {{item.active ? 'chart-bar-active' : ''}}" style="height: {{item.height}}%;"></view>
+                <text class="chart-bar-label">{{item.label}}</text>
+              </view>
+            </block>
+          </view>
+        </view>
+        <view class="market-grid">
+          <view class="mini-panel">
+            <view class="label">{{dashboard.market.focusLabel}}</view>
+            <view class="mini-panel-value">{{dashboard.market.signal}}</view>
+          </view>
+          <view class="mini-panel">
+            <view class="label">交易量</view>
+            <view class="mini-panel-value">{{dashboard.market.volume}}</view>
+            <view class="muted">24H 成交</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-block">
+        <view class="log-panel">
+          <view class="log-head">
+            <view style="display:flex;align-items:center;">
+              <view class="dot"></view>
+              <text>系统日志：实时权益</text>
+            </view>
+          </view>
+          <view class="log-grid">
+            <text>节点_ID：{{dashboard.log.nodeId}}</text>
+            <text>{{dashboard.log.status}}</text>
+            <text>全球市值：</text>
+            <text>{{dashboard.log.marketCap}}</text>
+            <text>网络延迟：</text>
+            <text>{{dashboard.log.latency}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <view class="nav-item active" data-route="home" bindtap="goTo"><text>⌂</text><text>首页</text></view>
+    <view class="nav-item" data-route="market" bindtap="goTo"><text>▦</text><text>市场</text></view>
+    <view class="nav-item" data-route="appraise" bindtap="goTo"><text>⊕</text><text>鉴定</text></view>
+    <view class="nav-item" data-route="message" bindtap="goTo"><text>✉</text><text>消息</text></view>
+    <view class="nav-item" data-route="profile" bindtap="goTo"><text>◌</text><text>我的</text></view>
+  </view>
+</view>

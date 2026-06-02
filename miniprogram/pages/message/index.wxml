@@ -1,0 +1,35 @@
+<view class="page-shell">
+  <view class="topbar">
+    <view class="icon-button"><text class="icon">⌕</text></view>
+    <view class="topbar-center">消息中心</view>
+    <view class="icon-button"><text class="icon">◔</text></view>
+  </view>
+
+  <scroll-view scroll-y class="page-scroll">
+    <view class="page-body with-tabbar">
+      <view class="section-block message-hero">
+        <view class="eyebrow accent">SYSTEM FEED</view>
+        <view class="title-xl">交易通知</view>
+        <view class="muted" style="margin-top:14rpx;">这里可以继续扩展订单状态、鉴定进度、私信沟通和风控提醒。</view>
+      </view>
+
+      <view class="message-list">
+        <block wx:for="{{messages}}" wx:key="id">
+          <view class="section-block message-card">
+            <view class="message-card-title">{{item.title}}</view>
+            <view class="message-card-copy">{{item.body}}</view>
+            <view class="mono muted" style="margin-top:12rpx;">{{item.created_at}}</view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <view class="nav-item" data-route="home" bindtap="goTo"><text>⌂</text><text>首页</text></view>
+    <view class="nav-item" data-route="market" bindtap="goTo"><text>▦</text><text>市场</text></view>
+    <view class="nav-item" data-route="appraise" bindtap="goTo"><text>⊕</text><text>鉴定</text></view>
+    <view class="nav-item active" data-route="message" bindtap="goTo"><text>✉</text><text>消息</text></view>
+    <view class="nav-item" data-route="profile" bindtap="goTo"><text>◌</text><text>我的</text></view>
+  </view>
+</view>

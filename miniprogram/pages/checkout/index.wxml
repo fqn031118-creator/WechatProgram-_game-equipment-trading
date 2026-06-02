@@ -1,0 +1,75 @@
+<view class="page-shell">
+  <view class="topbar">
+    <view class="icon-button" bindtap="goBack"><text class="icon">←</text></view>
+    <view class="topbar-center">收银台</view>
+    <view class="topbar-spacer"></view>
+  </view>
+
+  <scroll-view scroll-y class="page-scroll">
+    <view class="page-body with-actionbar">
+      <view class="section-block" style="margin-top:0;">
+        <view class="tiny-title muted">订单详情 / ORDER DETAILS</view>
+        <view class="order-card order-row">
+          <view class="order-thumb">
+            <image wx:if="{{asset.imageUrl}}" class="order-thumb-image" src="{{asset.imageUrl}}" mode="aspectFit"></image>
+            <view wx:else class="detail-art-fallback {{asset.imageKey === 'dragon' ? 'media-dragon' : asset.imageKey === 'knife' ? 'media-knife' : asset.imageKey === 'howl' ? 'media-howl' : 'media-quantum'}}"></view>
+          </view>
+          <view class="order-info">
+            <view class="tiny-badge">{{asset.rarity || '已鉴定'}}</view>
+            <view class="order-title">{{assetName}}</view>
+            <view class="mono muted" style="margin-top:8rpx;">ORDER: {{order.id || '支付时生成'}}</view>
+            <view class="order-price">¥{{payableAmount}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-block">
+        <view class="tiny-title muted">支付方式</view>
+        <view class="pay-stack">
+          <view class="pay-option {{payment === 'wechat' ? 'selected' : ''}}" data-value="wechat" bindtap="selectPayment">
+            <view class="pay-icon wechat">▣</view>
+            <view class="pay-copy">
+              <view class="pay-line">微信支付演示 <text class="inline-tag">推荐</text></view>
+              <view class="muted">个人演示版 · 当前不拉起真实微信支付</view>
+            </view>
+            <view class="radio"></view>
+          </view>
+
+          <view class="pay-option pay-option-disabled">
+            <view class="pay-icon alipay">◫</view>
+            <view class="pay-copy">
+              <view class="pay-line">支付宝</view>
+              <view class="muted">微信小程序暂未开放</view>
+            </view>
+            <view class="status-badge dark">暂未开放</view>
+          </view>
+
+          <view class="pay-option {{payment === 'balance' ? 'selected' : ''}}" data-value="balance" bindtap="selectPayment">
+            <view class="pay-icon balance">◌</view>
+            <view class="pay-copy">
+              <view class="pay-line">账户余额</view>
+              <view class="muted">余额支付 · 约 ${{balanceUsd}}</view>
+            </view>
+            <view class="balance-amount">¥{{balanceCny}}</view>
+            <view class="radio"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="secure-note">个人演示版支付链路，正式版将切换为真实微信支付</view>
+    </view>
+  </scroll-view>
+
+  <view class="checkout-bar">
+    <view class="checkout-total">
+      <view class="checkout-total-left">
+        <text>应付金额</text>
+        <view class="checkout-total-value">¥{{payableAmount}}</view>
+      </view>
+      <view class="checkout-total-right">
+        <text>手续费：¥0.00</text>
+      </view>
+    </view>
+    <view class="primary-button wide-button" bindtap="confirmPay">确认支付</view>
+  </view>
+</view>

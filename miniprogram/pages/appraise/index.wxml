@@ -1,0 +1,185 @@
+<view class="page-shell">
+  <view class="topbar">
+    <view class="icon-button" bindtap="goBack"><text class="icon">←</text></view>
+    <view class="topbar-title-group">
+      <view class="topbar-page-title">装备鉴定</view>
+    </view>
+    <view class="topbar-actions">
+      <view class="icon-button"><text class="icon">⌕</text></view>
+      <view class="icon-button"><text class="icon">◔</text></view>
+    </view>
+  </view>
+
+  <scroll-view scroll-y enable-flex class="page-scroll">
+    <view class="page-body with-tabbar">
+      <scroll-view scroll-x enable-flex class="chip-row">
+        <block wx:for="{{games}}" wx:key="*this">
+          <view class="chip {{activeGame === item ? 'active' : ''}}" data-value="{{item}}" bindtap="setGame">{{item}}</view>
+        </block>
+      </scroll-view>
+
+      <view class="upload-panel" bindtap="chooseFile">
+        <view class="upload-corners corner-tl"></view>
+        <view class="upload-corners corner-tr"></view>
+        <view class="upload-corners corner-bl"></view>
+        <view class="upload-corners corner-br"></view>
+        <view class="upload-scan-line"></view>
+        <view class="upload-icon">☁</view>
+        <view class="upload-title">上传装备截图/数据</view>
+        <view class="upload-copy">支持自动识别磨损、涂装及附件信息</view>
+      </view>
+
+      <view wx:if="{{uploadInfo}}" class="upload-meta-card">
+        <view class="row-between">
+          <text class="title-md">已选择截图</text>
+          <text class="mono accent">{{uploadInfo.sizeText}}</text>
+        </view>
+        <view class="mono muted" style="margin-top:12rpx;">{{uploadInfo.name}}</view>
+      </view>
+
+      <view class="row-between appraise-status">
+        <text class="mono" style="color:#d1abff;">STATUS: {{submitting ? 'ANALYZING' : appraisalResult ? 'REPORT_READY' : 'READY_FOR_INPUT'}}</text>
+        <text class="mono accent">SECURITY: ENCRYPTED</text>
+      </view>
+
+      <view class="form-block">
+        <text class="form-label">ITEM NAME / 装备名称</text>
+        <input class="field appraise-field" placeholder="e.g. M4A4 | Howl" value="{{itemName}}" bindinput="onItemNameInput"/>
+      </view>
+
+      <view class="appraise-grid">
+        <view class="form-block" style="margin-top:0;">
+          <text class="form-label">SKIN / 皮肤涂装</text>
+          <input class="field appraise-field" placeholder="Factory New" value="{{skinName}}" bindinput="onSkinInput"/>
+        </view>
+        <view class="form-block" style="margin-top:0;">
+          <text class="form-label">WEAR / 磨损值</text>
+          <input class="field appraise-field mono" placeholder="0.00x" value="{{wearValue}}" bindinput="onWearInput"/>
+        </view>
+      </view>
+
+      <view class="form-block">
+        <text class="form-label">APPRAISAL MODE / 鉴定模式</text>
+        <view class="mode-card {{mode === 'standard' ? 'mode-card-active' : ''}}" data-value="standard" bindtap="setMode">
+          <view class="mode-icon">✦</view>
+          <view class="mode-copy">
+            <view class="mode-head">
+              <text class="title-md">标准鉴定</text>
+              <text class="price">FREE</text>
+            </view>
+            <text class="muted">AI 驱动秒级识别，涵盖基础价格与稀有度评估。</text>
+          </view>
+        </view>
+
+        <view class="mode-card mode-card-premium {{mode === 'pro' ? 'mode-card-active-premium' : ''}}" data-value="pro" bindtap="setMode">
+          <view class="mode-icon premium">🛡</view>
+          <view class="mode-copy">
+            <view class="mode-head">
+              <text class="title-md">专家鉴定</text>
+              <text style="color:#dcb8ff;font-size:46rpx;font-family:'JetBrains Mono', monospace;">¥29.00</text>
+            </view>
+            <text class="muted">资深专家人工审核，出具权威防伪与收藏价值报告。</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="primary-button wide-button appraise-submit" bindtap="startAppraisal">
+        {{submitting ? '鉴定中...' : '开始鉴定 START APPRAISAL'}}
+      </view>
+
+      <view wx:if="{{appraisalResult}}" class="report-card">
+        <view class="row-between">
+          <view>
+            <view class="title-md">鉴定报告 <text class="accent">•</text></view>
+            <view class="mono muted" style="margin-top:10rpx;">{{appraisalResult.turnaroundText}}</view>
+          </view>
+          <view class="price" style="font-size:40rpx;">{{appraisalResult.confidenceLabel}}</view>
+        </view>
+        <view class="appraisal-history-tags" style="margin-top:16rpx;">
+          <view class="tiny-badge">{{appraisalResult.analysisSource === 'openai_vision' ? 'AI 视觉鉴定' : '本地规则回退'}}</view>
+        </view>
+        <view class="laser-line"></view>
+        <view class="row-between" style="align-items:flex-start;">
+          <view>
+            <view class="label">参考价格</view>
+            <view class="glass-value">¥{{appraisalResult.referencePrice}}</view>
+          </view>
+          <view class="report-price">
+            <view class="report-price-value">¥{{appraisalResult.priceRange.low}} - ¥{{appraisalResult.priceRange.high}}</view>
+            <view class="muted" style="margin-top:10rpx;">估值区间</view>
+          </view>
+        </view>
+        <view class="appraisal-score-grid">
+          <view class="glass-card">
+            <view class="label">真伪置信度</view>
+            <view class="glass-value">{{appraisalResult.authenticityScore}}%</view>
+          </view>
+          <view class="glass-card">
+            <view class="label">流动性分</view>
+            <view class="glass-value">{{appraisalResult.liquidityScore}} / 100</view>
+          </view>
+        </view>
+        <view class="appraisal-score-grid">
+          <view class="glass-card">
+            <view class="label">磨损判定</view>
+            <view class="glass-value">{{appraisalResult.detectedExterior}}</view>
+          </view>
+          <view class="glass-card">
+            <view class="label">风险等级</view>
+            <view class="glass-value">{{appraisalResult.riskLevel}}</view>
+          </view>
+        </view>
+        <view class="quote-box">“{{appraisalResult.reportQuote}}”</view>
+        <view class="mono muted" style="margin-top:16rpx;">{{appraisalResult.summary}}</view>
+        <view class="appraisal-history-tags" style="margin-top:20rpx;">
+          <view wx:if="{{appraisalResult.assetStatus === 'reviewing'}}" class="tiny-badge">专家复核中，暂不可上架</view>
+          <view wx:if="{{appraisalResult.assetStatus === 'listed'}}" class="tiny-badge">已进入市场</view>
+        </view>
+        <view class="row-between" style="gap:16rpx; margin-top:20rpx;">
+          <view class="secondary-button" style="flex:1;" bindtap="openAppraisedAsset">查看商品</view>
+          <view
+            wx:if="{{appraisalResult.canList}}"
+            class="primary-button"
+            style="flex:1;"
+            bindtap="listAppraisedAsset"
+          >
+            {{listing ? '上架中...' : '一键上架'}}
+          </view>
+        </view>
+      </view>
+
+      <view class="section-block" wx:if="{{recentAppraisals.length}}">
+        <view class="section-head">
+          <text class="section-title">最近鉴定</text>
+          <text class="mono muted">RECENT</text>
+        </view>
+        <block wx:for="{{recentAppraisals}}" wx:key="id">
+          <view class="appraisal-history-card">
+            <view class="row-between" style="align-items:flex-start;">
+              <view style="flex:1;">
+                <view class="title-md">{{item.itemName}}</view>
+                <view class="muted" style="margin-top:8rpx;">{{item.game}} · {{item.detectedExterior}} · {{item.rarityLabel}}</view>
+              </view>
+              <view class="report-price">
+                <view class="price">¥{{item.referencePrice}}</view>
+                <view class="mono muted" style="margin-top:8rpx;">{{item.mode === 'pro' ? '专家鉴定' : '标准鉴定'}}</view>
+              </view>
+            </view>
+            <view class="appraisal-history-tags">
+              <view class="tiny-badge">{{item.authenticityScore}}% 真伪置信度</view>
+              <view class="tiny-badge">{{item.liquidityScore}} / 100 流动性</view>
+            </view>
+          </view>
+        </block>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <view class="nav-item" data-route="home" bindtap="goTo"><text>⌂</text><text>首页</text></view>
+    <view class="nav-item" data-route="market" bindtap="goTo"><text>▦</text><text>市场</text></view>
+    <view class="nav-item active" data-route="appraise" bindtap="goTo"><text>⊕</text><text>鉴定</text></view>
+    <view class="nav-item" data-route="message" bindtap="goTo"><text>✉</text><text>消息</text></view>
+    <view class="nav-item" data-route="profile" bindtap="goTo"><text>◌</text><text>我的</text></view>
+  </view>
+</view>

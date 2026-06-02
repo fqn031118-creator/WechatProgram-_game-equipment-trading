@@ -1,0 +1,100 @@
+<view class="page-shell">
+  <view class="topbar">
+    <view class="icon-button"><text class="icon">⌕</text></view>
+    <view class="topbar-center">交易平台</view>
+    <view class="icon-button"><text class="icon">◔</text></view>
+  </view>
+
+  <scroll-view scroll-y enable-flex class="page-scroll">
+    <view class="page-body with-tabbar">
+      <scroll-view scroll-x enable-flex class="chip-row">
+        <block wx:for="{{categoryOptions}}" wx:key="value">
+          <view class="chip {{activeCategory === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="setCategory">{{item.label}}</view>
+        </block>
+      </scroll-view>
+
+      <scroll-view scroll-x enable-flex class="chip-row compact">
+        <block wx:for="{{gameOptions}}" wx:key="value">
+          <view class="filter-chip {{activeGame === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="setGame">{{item.label}}</view>
+        </block>
+      </scroll-view>
+
+      <view class="filter-bar">
+        <view class="filter-button {{showAdvancedFilters ? 'active' : ''}}" bindtap="toggleAdvancedFilters">{{showAdvancedFilters ? '收起筛选' : '筛选'}}</view>
+        <view class="filter-group">
+          <view class="filter-button {{activePriceSort !== 'default' ? 'active' : ''}}" bindtap="toggleAdvancedFilters">{{priceSortLabel}}</view>
+          <view class="filter-button {{activeRarity !== 'all' ? 'active' : ''}}" bindtap="toggleAdvancedFilters">{{rarityLabel}}</view>
+        </view>
+      </view>
+
+      <view wx:if="{{showAdvancedFilters}}" class="section-block market-filter-panel">
+        <view class="tiny-title muted">价格排序</view>
+        <scroll-view scroll-x enable-flex class="chip-row compact">
+          <block wx:for="{{priceOptions}}" wx:key="value">
+            <view class="filter-chip {{activePriceSort === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="setPriceSort">{{item.label}}</view>
+          </block>
+        </scroll-view>
+        <view class="tiny-title muted market-filter-subtitle">稀有度筛选</view>
+        <scroll-view scroll-x enable-flex class="chip-row compact" style="margin-bottom:0;">
+          <block wx:for="{{rarityOptions}}" wx:key="value">
+            <view class="filter-chip {{activeRarity === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="setRarity">{{item.label}}</view>
+          </block>
+        </scroll-view>
+        <view class="filter-actions-row">
+          <view class="secondary-button market-filter-reset" bindtap="resetFilters">重置筛选</view>
+        </view>
+      </view>
+
+      <view wx:if="{{loading && !filteredItems.length}}" class="empty-state">
+        <view class="title-md">正在载入市场数据</view>
+        <view class="muted" style="margin-top:12rpx;">正在尝试连接本机后端...</view>
+      </view>
+
+      <view class="market-stack">
+        <block wx:for="{{filteredItems}}" wx:key="id">
+          <view class="listing-card listing-card-rich listing-card-reference" data-id="{{item.id}}" bindtap="openDetail">
+            <view class="listing-media listing-media-reference">
+              <image wx:if="{{item.imageUrl}}" class="listing-image listing-image-contain" src="{{item.imageUrl}}" mode="aspectFit" lazy-load="true"></image>
+              <view wx:else class="listing-image-fallback {{item.image_key === 'dragon' ? 'media-dragon' : item.image_key === 'knife' ? 'media-knife' : 'media-howl'}}"></view>
+              <view class="listing-image-mask"></view>
+              <view class="listing-badge {{item.rarity === '违禁品' ? 'badge-red' : 'badge-purple'}}">{{item.badgeText}}</view>
+              <view class="listing-verified">{{item.verified || '已鉴定'}}</view>
+            </view>
+            <view class="listing-body listing-body-reference">
+              <view class="listing-head">
+                <view class="listing-copy">
+                  <view class="listing-title">{{item.name}}</view>
+                  <view class="listing-sub muted">{{item.subtitle}}</view>
+                </view>
+                <view class="listing-price">
+                  <view class="listing-price-main">{{item.priceText}}</view>
+                  <view class="mono muted">磨损值: {{item.wearText}}</view>
+                </view>
+              </view>
+              <view class="laser-divider listing-divider"></view>
+              <view class="listing-stats">
+                <view class="listing-stat"><text class="soft">热度</text><text>{{item.heat}}</text></view>
+                <view class="listing-stat"><text class="soft">流动性</text><text>{{item.liquidity}}</text></view>
+                <view class="listing-stat"><text class="soft">交易记录</text><text>{{item.trade_record}}</text></view>
+              </view>
+            </view>
+          </view>
+        </block>
+      </view>
+
+      <view wx:if="{{!loading && !filteredItems.length}}" class="empty-state">
+        <view class="title-md">市场暂时没有可展示的数据</view>
+        <view class="muted" style="margin-top:12rpx;">{{loadError || '请重新编译小程序，或确认本机后端正在运行。'}}</view>
+        <view wx:if="{{debugBaseUrl}}" class="mono muted" style="margin-top:16rpx;">当前请求：{{debugBaseUrl}}</view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <view class="nav-item" data-route="home" bindtap="goTo"><text>⌂</text><text>首页</text></view>
+    <view class="nav-item active" data-route="market" bindtap="goTo"><text>▦</text><text>市场</text></view>
+    <view class="nav-item" data-route="appraise" bindtap="goTo"><text>⊕</text><text>鉴定</text></view>
+    <view class="nav-item" data-route="message" bindtap="goTo"><text>✉</text><text>消息</text></view>
+    <view class="nav-item" data-route="profile" bindtap="goTo"><text>◌</text><text>我的</text></view>
+  </view>
+</view>

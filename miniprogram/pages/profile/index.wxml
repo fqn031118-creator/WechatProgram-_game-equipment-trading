@@ -1,0 +1,90 @@
+<view class="page-shell">
+  <view class="topbar">
+    <view class="icon-button"><text class="icon">⌕</text></view>
+    <view class="topbar-center">EXCHANGE</view>
+    <view class="icon-button"><text class="icon">◔</text></view>
+  </view>
+
+  <scroll-view scroll-y enable-flex class="page-scroll">
+    <view class="page-body with-tabbar">
+      <view class="profile-row">
+        <view class="avatar-core" data-route="edit" bindtap="goTo">
+          <image
+            wx:if="{{profile.user.avatar_url}}"
+            class="profile-avatar-image"
+            src="{{profile.user.avatar_url}}"
+            mode="aspectFill"
+          ></image>
+          <view wx:else class="profile-avatar-fallback"></view>
+        </view>
+        <view class="profile-copy">
+          <view class="profile-name">{{profile.user.display_name || profile.user.username}}</view>
+          <view class="badge-row">
+            <view class="level-badge">等级 {{profile.user.level}}</view>
+            <view class="accent">☆ {{profile.user.rating}} 信誉</view>
+          </view>
+          <view class="profile-actions">
+            <view class="mini-action" data-route="edit" bindtap="goTo">编辑资料</view>
+            <view class="mini-action danger-action" bindtap="logout">退出登录</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="balance-card row-between">
+        <view>
+          <view class="label">交易余额</view>
+          <text class="balance-amount-hero">${{profile.user.balance_usd}}</text>
+          <view class="mono accent">≈ {{profile.user.balance_eth}} ETH</view>
+        </view>
+        <view class="light-button" data-route="recharge" bindtap="goTo">充值</view>
+      </view>
+
+      <view class="section-block">
+        <view class="trade-tabs">
+          <view class="trade-tab {{activeTab === 'selling' ? 'active' : ''}}" data-value="selling" bindtap="setTab">出售中</view>
+          <view class="trade-tab {{activeTab === 'buying' ? 'active' : ''}}" data-value="buying" bindtap="setTab">购买中</view>
+          <view class="trade-tab {{activeTab === 'appraised' ? 'active' : ''}}" data-value="appraised" bindtap="setTab">已鉴定</view>
+        </view>
+
+        <block wx:for="{{visibleTrades}}" wx:key="id">
+          <view class="trade-card {{item.cardClass}}" data-route="{{item.route}}" data-asset-id="{{item.assetId}}" bindtap="goTo">
+            <view class="trade-thumb {{item.imageKey === 'ram' ? 'media-ram' : item.imageKey === 'power' ? 'media-power' : item.imageKey === 'board' ? 'media-board' : 'media-keyboard'}}">
+              <image
+                wx:if="{{item.imageUrl}}"
+                class="trade-thumb-image"
+                src="{{item.imageUrl}}"
+                mode="aspectFit"
+                lazy-load="true"
+              ></image>
+            </view>
+            <view class="trade-copy">
+              <view class="trade-title">{{item.name}}</view>
+              <view class="trade-sub mono muted">{{item.sub}}</view>
+              <text class="trade-price {{item.statusClass === 'dark' ? 'muted' : ''}}" style="{{item.accentStyle}}">${{item.price}}</text>
+            </view>
+            <view class="trade-side">
+              <view class="status-badge trade-status-badge {{item.statusClass}}">
+                {{item.statusLabel}}
+              </view>
+              <view class="trade-accent-text {{item.accentClass}}" style="{{item.accentStyle}}">
+                {{item.accentText}}
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <view wx:if="{{!visibleTrades.length}}" class="empty-state" style="margin-top:20rpx;">
+          当前分类下暂无数据
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-nav">
+    <view class="nav-item" data-route="home" bindtap="goTo"><text>⌂</text><text>首页</text></view>
+    <view class="nav-item" data-route="market" bindtap="goTo"><text>▦</text><text>市场</text></view>
+    <view class="nav-item" data-route="appraise" bindtap="goTo"><text>⊕</text><text>鉴定</text></view>
+    <view class="nav-item" data-route="message" bindtap="goTo"><text>✉</text><text>消息</text></view>
+    <view class="nav-item active" data-route="profile" bindtap="goTo"><text>◌</text><text>我的</text></view>
+  </view>
+</view>

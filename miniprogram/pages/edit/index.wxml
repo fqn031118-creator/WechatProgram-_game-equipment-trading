@@ -1,0 +1,68 @@
+<view class="page-shell">
+  <view class="topbar">
+    <view class="icon-button" bindtap="goBack"><text class="icon">←</text></view>
+    <view class="topbar-center">修改个人信息</view>
+    <view class="topbar-spacer"></view>
+  </view>
+
+  <view class="edit-orb edit-orb-top"></view>
+  <view class="edit-orb edit-orb-bottom"></view>
+
+  <scroll-view scroll-y enable-flex class="page-scroll">
+    <view class="page-body with-actionbar">
+      <view class="edit-head">
+        <view class="avatar-edit-wrap">
+          <image wx:if="{{avatarUrl}}" class="avatar-image-preview" src="{{avatarUrl}}" mode="aspectFill"></image>
+          <view wx:else class="avatar-core gray"></view>
+          <view class="avatar-edit-button" bindtap="mockEditAvatar">✎</view>
+        </view>
+        <view class="mono muted edit-uid">UID: {{uidDisplay}}</view>
+      </view>
+
+      <view class="form-block">
+        <text class="form-label edit-form-label">昵称 (NICKNAME)</text>
+        <view class="field-shell" style="height: 104rpx; display: block; box-sizing: border-box; left: 0rpx; top: 0rpx">
+          <input style="height: 112rpx; margin-top: 10rpx" class="field edit-field mono" value="{{nickname}}" bindinput="onNicknameInput" placeholder-class="edit-placeholder"/>
+        </view>
+      </view>
+
+      <view class="form-block">
+        <text class="form-label edit-form-label">个人简介 (BIO)</text>
+        <view class="field-shell">
+          <textarea class="field textarea edit-field" value="{{bio}}" bindinput="onBioInput" placeholder="介绍你的交易风格、擅长装备或主玩游戏"></textarea>
+        </view>
+      </view>
+
+      <view class="form-block">
+        <view class="row-between edit-chip-head">
+          <text class="form-label edit-form-label" style="margin-bottom:0;">擅长领域 / 主玩游戏</text>
+          <text class="mono muted">MAX 4</text>
+        </view>
+        <view class="tag-cloud edit-tag-cloud">
+          <block wx:for="{{tags}}" wx:key="name">
+            <view class="tag edit-tag {{item.active ? 'active' : ''}}" data-index="{{index}}" bindtap="toggleTag">{{item.name}}</view>
+          </block>
+          <view class="tag add edit-tag-add">＋</view>
+        </view>
+      </view>
+
+      <view class="security-card">
+        <view class="security-title">账户安全 (SECURITY)</view>
+        <view class="security-row">
+          <view class="security-icon">▣</view>
+          <view class="security-copy">
+            <view class="security-label">绑定手机号</view>
+            <view class="mono muted security-phone">{{phoneDisplay}}</view>
+          </view>
+          <button class="phone-verify-button" open-type="getPhoneNumber" bindgetphonenumber="handlePhoneAuth">
+            {{phoneVerified ? '已验证' : '去验证'}}
+          </button>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="actionbar">
+    <view class="primary-button wide-button" bindtap="saveProfile">保存修改</view>
+  </view>
+</view>

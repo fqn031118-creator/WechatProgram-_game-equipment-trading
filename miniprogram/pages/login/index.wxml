@@ -1,0 +1,123 @@
+<view class="login-page">
+  <view class="login-grid"></view>
+  <view class="login-gradient"></view>
+  <view class="scan-line"></view>
+
+  <view class="login-ornament top-left"></view>
+  <view class="login-ornament top-right"></view>
+  <view class="login-ornament bottom-left"></view>
+  <view class="login-ornament bottom-right"></view>
+
+  <view class="login-data top-left-data">SYSTEM_BOOT: SUCCESSFUL</view>
+  <view class="login-data top-right-data">ENCRYPTION_LAYER_01</view>
+  <view class="login-data bottom-left-data">LOC_TX: 0x48a2...9f1e</view>
+
+  <view class="login-shell">
+    <view class="login-header">
+      <view class="core-logo-wrap">
+        <view class="core-logo-glow"></view>
+        <view class="core-logo-glow soft"></view>
+        <view class="core-logo-box">
+          <view class="shield-mark">
+            <view class="shield-top"></view>
+            <view class="shield-bottom"></view>
+          </view>
+          <view class="signal-bars">
+            <view class="signal-bar bar-1"></view>
+            <view class="signal-bar bar-2"></view>
+            <view class="signal-bar bar-3"></view>
+            <view class="signal-bar bar-4"></view>
+          </view>
+        </view>
+      </view>
+
+      <view class="core-title mono">CORE_PROTOCOL</view>
+      <view class="core-subline">
+        <view class="subline-laser"></view>
+        <text class="core-subtext mono">HIGH-FIDELITY TRADING NODE</text>
+        <view class="subline-laser"></view>
+      </view>
+    </view>
+
+    <view class="login-main">
+      <view class="login-tip mono">登录前先同步微信头像与昵称，再写入你的个人资料</view>
+
+      <view class="secure-divider">
+        <view class="divider-line"></view>
+        <view class="divider-center">
+          <view class="divider-dot"></view>
+          <text class="mono divider-text">SECURE_LINK_ACTIVE</text>
+          <view class="divider-dot"></view>
+        </view>
+        <view class="divider-line"></view>
+      </view>
+
+      <view class="profile-helper-card">
+        <view class="profile-helper-head">
+          <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="handleChooseAvatar">
+            <image wx:if="{{userInfo.avatarUrl}}" class="avatar-preview" src="{{userInfo.avatarUrl}}" mode="aspectFill"></image>
+            <view wx:else class="avatar-fallback">头</view>
+          </button>
+          <view class="profile-helper-copy">
+            <view class="helper-title">登录微信资料</view>
+            <view class="helper-status {{profileReady ? 'ready' : ''}}">
+              {{profileReady ? '头像与昵称已就绪，可直接登录' : '请先点击头像并填写微信昵称'}}
+            </view>
+          </view>
+        </view>
+
+        <input
+          class="login-nickname-field"
+          type="nickname"
+          placeholder="请输入微信昵称"
+          placeholder-class="login-placeholder"
+          value="{{userInfo.nickName}}"
+          bindinput="handleNicknameInput"
+          bindblur="handleNicknameInput"
+          bindchange="handleNicknameInput"
+        />
+
+        <view class="helper-caption">
+          这是当前微信小程序可用的正式登录资料采集方式。登录成功后，头像和昵称会立刻同步到“我的”和“编辑资料”页面。
+        </view>
+
+        <button
+          class="wechat-login-button login-confirm-button"
+          bindtap="handleWechatLogin"
+          loading="{{loading}}"
+        >
+          <view class="wechat-login-content">
+            <view class="wechat-icon-box">
+              <text class="wechat-icon">微</text>
+            </view>
+            <text class="wechat-login-text">{{loading ? '登录中...' : '同步资料并登录'}}</text>
+          </view>
+        </button>
+
+        <view wx:if="{{loginNote}}" class="helper-note mono muted">{{loginNote}}</view>
+      </view>
+    </view>
+
+    <view class="login-footer">
+      <view class="agreement-card">
+        <view class="agreement-row">
+          <view class="agreement-check {{agreed ? 'checked' : ''}}" bindtap="toggleAgreement">
+            <text wx:if="{{agreed}}" class="agreement-checkmark">✓</text>
+          </view>
+          <view class="agreement-copy">
+            已阅读并同意
+            <text class="agreement-link">用户协议</text>
+            与
+            <text class="agreement-link">隐私政策</text>
+            ，并授权 CORE PROTOCOL 使用该设备信息进行实人身份验证。
+          </view>
+        </view>
+      </view>
+
+      <view class="encryption-pill">
+        <view class="encryption-dot"></view>
+        <text class="mono encryption-text">ENCRYPTION: AES-256 BIT ENABLED</text>
+      </view>
+    </view>
+  </view>
+</view>

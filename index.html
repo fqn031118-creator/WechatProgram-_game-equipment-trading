@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>EXCHANGE | 游戏装备交易原型</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <div class="app-noise"></div>
+
+    <main class="phone-frame">
+      <section class="screen active" data-route="home">
+        <header class="topbar topbar-home">
+          <button class="icon-button" aria-label="搜索">
+            <span class="icon">⌕</span>
+          </button>
+          <div class="brand">EXCHANGE</div>
+          <button class="icon-button" aria-label="通知">
+            <span class="icon">◔</span>
+          </button>
+        </header>
+
+        <div class="content with-tabbar">
+          <section class="hero-card">
+            <div class="hero-visual hardware-rig">
+              <div class="hero-overlay"></div>
+              <div class="hero-copy">
+                <p class="eyebrow accent">实时鉴定引擎 V2.4</p>
+                <h1>精密<br><span class="accent">装备</span>资产</h1>
+              </div>
+            </div>
+            <button class="primary-cta wide" data-route-target="detail">
+              <span class="cta-mark">⊕</span>
+              <span>立即鉴定装备</span>
+            </button>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <h2>热门资产</h2>
+              <button class="link-button" data-route-target="market">查看全部</button>
+            </div>
+            <div class="asset-strip">
+              <article class="asset-card clickable" data-route-target="detail">
+                <div class="asset-media cyan-cube">
+                  <span class="badge purple">经典</span>
+                </div>
+                <h3>RTX 4090 STRIX OC</h3>
+                <div class="asset-meta">
+                  <strong>$1,842.00</strong>
+                  <span class="loss">-0.4%</span>
+                </div>
+              </article>
+              <article class="asset-card clickable" data-route-target="market">
+                <div class="asset-media mouse-glow"></div>
+                <h3>Superlight 2 Pro</h3>
+                <div class="asset-meta">
+                  <strong>$159.00</strong>
+                  <span class="gain">+1.2%</span>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <h2>市场行情</h2>
+            </div>
+            <article class="market-panel">
+              <div class="market-summary">
+                <div>
+                  <p class="label">综合指数</p>
+                  <h3>无畏契约 皮肤</h3>
+                </div>
+                <div class="market-rise">
+                  <strong>+14.2%</strong>
+                  <span>近7日</span>
+                </div>
+              </div>
+              <div class="chart-bars">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span class="active"></span>
+              </div>
+            </article>
+            <div class="market-grid">
+              <article class="mini-panel">
+                <p class="label">CS2 市场</p>
+                <strong>看涨</strong>
+              </article>
+              <article class="mini-panel">
+                <p class="label">交易量</p>
+                <strong>8.4M</strong>
+                <span>24H 成交</span>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <article class="log-panel">
+              <div class="log-head">
+                <span class="dot"></span>
+                <strong>系统日志：实时权益</strong>
+              </div>
+              <div class="log-grid">
+                <span>节点_ID：0x4829</span>
+                <span>同步正常</span>
+                <span>全球市值：</span>
+                <span>$2.48B USD</span>
+                <span>网络延迟：</span>
+                <span>14ms</span>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <nav class="tabbar">
+          <button class="tabbar-item active" data-route-target="home">
+            <span>⌂</span>
+            <em>首页</em>
+          </button>
+          <button class="tabbar-item" data-route-target="market">
+            <span>▦</span>
+            <em>市场</em>
+          </button>
+          <button class="tabbar-item" data-route-target="detail">
+            <span>⊕</span>
+            <em>鉴定</em>
+          </button>
+          <button class="tabbar-item" data-route-target="checkout">
+            <span>✉</span>
+            <em>消息</em>
+          </button>
+          <button class="tabbar-item" data-route-target="profile">
+            <span>◌</span>
+            <em>我的</em>
+          </button>
+        </nav>
+      </section>
+
+      <section class="screen" data-route="market">
+        <header class="topbar">
+          <button class="icon-button" aria-label="搜索">
+            <span class="icon">⌕</span>
+          </button>
+          <div class="brand">交易市场</div>
+          <button class="icon-button" aria-label="通知">
+            <span class="icon">◔</span>
+          </button>
+        </header>
+
+        <div class="content with-tabbar">
+          <div class="chip-row">
+            <button class="chip active">武器</button>
+            <button class="chip">皮肤</button>
+            <button class="chip">账号</button>
+            <button class="chip">稀有物品</button>
+          </div>
+
+          <div class="chip-row compact">
+            <button class="filter-chip active">全部</button>
+            <button class="filter-chip">CS2</button>
+            <button class="filter-chip">无畏契约</button>
+            <button class="filter-chip">Dota 2</button>
+            <button class="filter-chip">英雄联盟</button>
+          </div>
+
+          <div class="filter-bar">
+            <button class="filter-button">筛选</button>
+            <div class="filter-group">
+              <button class="filter-button">价格 ▾</button>
+              <button class="filter-button">稀有度 ▾</button>
+            </div>
+          </div>
+
+          <div class="listing-grid">
+            <article class="listing-card clickable" data-route-target="detail">
+              <div class="listing-media dragon-lore"></div>
+              <div class="listing-body">
+                <div class="listing-top">
+                  <div>
+                    <h3>AWP | 巨龙传说</h3>
+                    <p>纪念品版本 · 崭新出厂</p>
+                  </div>
+                  <div class="listing-price">
+                    <strong>$12,450</strong>
+                    <span>磨损值 0.0031</span>
+                  </div>
+                </div>
+                <div class="listing-stats">
+                  <div><span>热度</span><strong>极高</strong></div>
+                  <div><span>流动性</span><strong>S+</strong></div>
+                  <div><span>记录</span><strong>清晰</strong></div>
+                </div>
+              </div>
+            </article>
+
+            <article class="listing-card">
+              <div class="listing-media knife-phase"></div>
+              <div class="listing-body">
+                <div class="listing-top">
+                  <div>
+                    <h3>Karambit | Doppler</h3>
+                    <p>P2 相位 · 顶级光谱</p>
+                  </div>
+                  <div class="listing-price">
+                    <strong>$5,880</strong>
+                    <span>模板 771</span>
+                  </div>
+                </div>
+                <div class="listing-stats">
+                  <div><span>稀有度</span><strong>传奇</strong></div>
+                  <div><span>出价</span><strong>23</strong></div>
+                  <div><span>验真</span><strong>通过</strong></div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <nav class="tabbar">
+          <button class="tabbar-item" data-route-target="home"><span>⌂</span><em>首页</em></button>
+          <button class="tabbar-item active" data-route-target="market"><span>▦</span><em>市场</em></button>
+          <button class="tabbar-item" data-route-target="detail"><span>⊕</span><em>鉴定</em></button>
+          <button class="tabbar-item" data-route-target="checkout"><span>✉</span><em>消息</em></button>
+          <button class="tabbar-item" data-route-target="profile"><span>◌</span><em>我的</em></button>
+        </nav>
+      </section>
+
+      <section class="screen" data-route="detail">
+        <header class="topbar">
+          <button class="icon-button" aria-label="返回" data-route-target="home">
+            <span class="icon">←</span>
+          </button>
+          <div class="brand">交易所</div>
+          <button class="icon-button" aria-label="分享">
+            <span class="icon">⤴</span>
+          </button>
+        </header>
+
+        <div class="content detail-content with-actionbar">
+          <section class="detail-hero">
+            <div class="detail-art quantum-card"></div>
+            <span class="pill purple">传奇级别</span>
+          </section>
+
+          <section class="detail-title">
+            <h1>RTX-9090 QUANTUM ARC</h1>
+            <p class="mono">ID: HW-99283-QNTM</p>
+          </section>
+
+          <section class="detail-grid">
+            <div class="glass-panel">
+              <span class="label">磨损评级</span>
+              <strong>崭新出厂</strong>
+            </div>
+            <div class="glass-panel">
+              <span class="label">模板索引</span>
+              <strong>#420-GOLD</strong>
+            </div>
+            <div class="glass-panel wide">
+              <div class="row-between">
+                <span class="label">磨损值</span>
+                <strong class="accent mono">0.0000428193</strong>
+              </div>
+              <div class="wear-bar">
+                <span></span>
+              </div>
+              <div class="wear-scale">
+                <em>崭新</em>
+                <em>略磨</em>
+                <em>久经</em>
+                <em>破损</em>
+                <em>战痕</em>
+              </div>
+            </div>
+          </section>
+
+          <section class="report-card">
+            <div class="report-head">
+              <div>
+                <h2>鉴定报告 <span class="accent">•</span></h2>
+                <p class="mono">VERIFIED AT 2023.10.24</p>
+              </div>
+              <div class="shield">🛡</div>
+            </div>
+            <div class="laser-line"></div>
+            <div class="report-body">
+              <div class="report-side">
+                <span class="label">鉴定 ID</span>
+                <strong class="mono">CERT-772-BX-001</strong>
+              </div>
+              <div class="report-price">
+                <strong>$12,450.00</strong>
+                <span class="gain">↗ 预计波动：2.4%</span>
+              </div>
+            </div>
+            <blockquote>
+              “该项目展现出卓越的热稳定性且具零核心频率降级。独特的 Gold 模板索引使该单元位列前 0.1%。”
+            </blockquote>
+          </section>
+
+          <section class="tech-list">
+            <h2>技术数据</h2>
+            <div class="tech-row"><span>架构</span><strong>Ada Lovelace Next</strong></div>
+            <div class="tech-row"><span>显存</span><strong>48GB GDDR7X</strong></div>
+            <div class="tech-row"><span>持有历史</span><strong>2 次曾任主</strong></div>
+          </section>
+        </div>
+
+        <footer class="actionbar">
+          <button class="secondary-cta">联系卖家</button>
+          <button class="primary-cta" data-route-target="checkout">立即购买 · $12,450</button>
+        </footer>
+      </section>
+
+      <section class="screen" data-route="checkout">
+        <header class="topbar">
+          <button class="icon-button" aria-label="返回" data-route-target="detail">
+            <span class="icon">←</span>
+          </button>
+          <div class="brand">收银台</div>
+          <div class="topbar-spacer"></div>
+        </header>
+
+        <div class="content with-actionbar">
+          <section class="section-block first-block">
+            <h2 class="dual-title">订单详情 / ORDER DETAILS</h2>
+            <article class="order-card">
+              <div class="order-thumb quantum-mini"></div>
+              <div class="order-info">
+                <span class="tiny-badge">LEGENDARY</span>
+                <h3>RTX-9090 Quantum Arc</h3>
+                <p class="mono">SERIAL: #QA-8829-01X</p>
+                <strong>¥89,999</strong>
+              </div>
+            </article>
+          </section>
+
+          <section class="section-block">
+            <h2 class="dual-title">支付方式 / PAYMENT METHOD</h2>
+            <div class="pay-options">
+              <label class="pay-option selected">
+                <input type="radio" name="pay" checked>
+                <div class="pay-icon wechat">▣</div>
+                <div>
+                  <div class="pay-line">微信支付 <span class="inline-tag">推荐</span></div>
+                  <p>WeChat Pay</p>
+                </div>
+                <span class="radio"></span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="pay">
+                <div class="pay-icon alipay">◫</div>
+                <div>
+                  <div class="pay-line">支付宝</div>
+                  <p>AliPay</p>
+                </div>
+                <span class="radio"></span>
+              </label>
+              <label class="pay-option">
+                <input type="radio" name="pay">
+                <div class="pay-icon balance">◌</div>
+                <div>
+                  <div class="pay-line">账户余额</div>
+                  <p>Balance Pay</p>
+                </div>
+                <span class="balance-amount">¥102,400.00</span>
+                <span class="radio"></span>
+              </label>
+            </div>
+          </section>
+
+          <div class="secure-note">SAFE &amp; ENCRYPTED / 端到端加密</div>
+        </div>
+
+        <footer class="checkout-bar">
+          <div class="checkout-total">
+            <span>TOTAL PAYABLE</span>
+            <strong>¥89,999.00</strong>
+            <em>GAS FEE: ¥0.00</em>
+          </div>
+          <button class="primary-cta wide" data-action="paid">确认支付 →</button>
+        </footer>
+      </section>
+
+      <section class="screen" data-route="profile">
+        <header class="topbar topbar-home">
+          <button class="icon-button" aria-label="搜索">
+            <span class="icon">⌕</span>
+          </button>
+          <div class="brand">EXCHANGE</div>
+          <button class="icon-button" aria-label="通知">
+            <span class="icon">◔</span>
+          </button>
+        </header>
+
+        <div class="content with-tabbar">
+          <section class="profile-head">
+            <div class="avatar-core"></div>
+            <div>
+              <h1>Vanguard_Trading</h1>
+              <div class="profile-badges">
+                <span class="level-badge">等级 42</span>
+                <span class="score accent">☆ 99.8 信誉</span>
+              </div>
+            </div>
+          </section>
+
+          <section class="balance-card">
+            <div>
+              <p class="label">交易余额</p>
+              <strong>$14,842.00</strong>
+              <span class="mono accent">≈ 4.28 ETH</span>
+            </div>
+            <button class="light-button">充值</button>
+          </section>
+
+          <section class="section-block">
+            <div class="section-head">
+              <h2>我的证书</h2>
+              <button class="link-button">→</button>
+            </div>
+            <div class="certificate-strip">
+              <article class="certificate-card">
+                <div class="cert-media cyan-board"></div>
+                <h3>RTX 4090 FE</h3>
+                <p>官方认证</p>
+              </article>
+              <article class="certificate-card purple-card">
+                <div class="cert-media purple-core"></div>
+                <h3>CORE I9 14900K</h3>
+                <p>极品之作</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="section-block">
+            <div class="trade-tabs">
+              <button class="trade-tab active">出售中</button>
+              <button class="trade-tab">购买中</button>
+              <button class="trade-tab">已鉴定</button>
+            </div>
+
+            <article class="trade-item">
+              <div class="trade-thumb ram-stick"></div>
+              <div class="trade-copy">
+                <h3>Dominator Platinum 64GB</h3>
+                <p class="mono">ID: #99283-TRD</p>
+                <strong>$420.00</strong>
+              </div>
+              <div class="trade-side">
+                <span class="status-badge">上架中</span>
+                <div class="trade-actions">✎ ⌫</div>
+              </div>
+            </article>
+
+            <article class="trade-item">
+              <div class="trade-thumb power-unit"></div>
+              <div class="trade-copy">
+                <h3>ROG Thor 1200W Platinum</h3>
+                <p class="mono">ID: #88124-TRD</p>
+                <strong class="muted">$285.00</strong>
+              </div>
+              <div class="trade-side">
+                <span class="status-badge dark">已售出</span>
+                <small class="accent">已完成 2天前</small>
+              </div>
+            </article>
+
+            <article class="trade-item featured">
+              <div class="trade-thumb keyboard-pink"></div>
+              <div class="trade-copy">
+                <h3>CyberBoard R3 E-White</h3>
+                <p class="mono">ID: #77412-TRD</p>
+                <strong class="purple-price">$850.00</strong>
+              </div>
+              <div class="trade-side">
+                <span class="status-badge purple">审核中</span>
+                <small class="purple-price">◔ 预计 4小时</small>
+              </div>
+            </article>
+          </section>
+        </div>
+
+        <nav class="tabbar">
+          <button class="tabbar-item" data-route-target="home"><span>⌂</span><em>首页</em></button>
+          <button class="tabbar-item" data-route-target="market"><span>▦</span><em>市场</em></button>
+          <button class="tabbar-item" data-route-target="detail"><span>⊕</span><em>鉴定</em></button>
+          <button class="tabbar-item" data-route-target="checkout"><span>✉</span><em>消息</em></button>
+          <button class="tabbar-item active" data-route-target="profile"><span>◌</span><em>个人</em></button>
+        </nav>
+      </section>
+
+      <section class="screen" data-route="edit">
+        <header class="topbar">
+          <button class="icon-button" aria-label="返回" data-route-target="profile">
+            <span class="icon">←</span>
+          </button>
+          <div class="brand">修改个人信息</div>
+          <div class="topbar-spacer"></div>
+        </header>
+
+        <div class="content with-actionbar">
+          <section class="edit-profile-head">
+            <div class="avatar-edit">
+              <div class="avatar-core grayscale"></div>
+              <button class="avatar-edit-button">✎</button>
+            </div>
+            <p class="mono">UID: 8820-XRAY-99</p>
+          </section>
+
+          <section class="form-block">
+            <label>昵称 (NICKNAME)</label>
+            <input class="field" value="CYBER_VENDOR_01">
+          </section>
+
+          <section class="form-block">
+            <label>个人简介 (BIO)</label>
+            <textarea class="field textarea">专注高端外设、CS2 纪念品级皮肤交易。信誉保证，价格透明。</textarea>
+          </section>
+
+          <section class="form-block">
+            <div class="row-between">
+              <label>擅长领域 / 主玩游戏</label>
+              <span class="mono muted">MAX 4</span>
+            </div>
+            <div class="tag-cloud">
+              <button class="tag active">• CS2 ×</button>
+              <button class="tag">无畏契约</button>
+              <button class="tag active">• Dota 2 ×</button>
+              <button class="tag">英雄联盟</button>
+              <button class="tag add">＋</button>
+            </div>
+          </section>
+
+          <section class="security-card">
+            <h2>账户安全 (SECURITY)</h2>
+            <div class="security-row">
+              <div class="security-icon">▯</div>
+              <div>
+                <p>绑定手机号</p>
+                <strong class="mono">138 **** 9901</strong>
+              </div>
+              <span class="accent">✺ 已验证</span>
+            </div>
+          </section>
+        </div>
+
+        <footer class="actionbar single">
+          <button class="primary-cta wide" data-route-target="profile">保存修改</button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

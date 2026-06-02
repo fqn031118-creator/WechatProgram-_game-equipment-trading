@@ -1,0 +1,19 @@
+.DS_Store
+
+# WeChat DevTools private machine config
+project.private.config.json
+miniprogram/project.private.config.json
+
+# Local runtime data
+server/data/
+server/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment secrets
+.env
+.env.*

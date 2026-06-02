@@ -1,0 +1,119 @@
+<view class="page-shell">
+  <view class="topbar">
+    <view class="icon-button" bindtap="goBack"><text class="icon">←</text></view>
+    <view class="topbar-center">账户充值</view>
+    <view class="topbar-spacer"></view>
+  </view>
+
+  <scroll-view scroll-y enable-flex class="page-scroll">
+    <view class="page-body with-actionbar">
+      <view class="balance-card row-between">
+        <view>
+          <view class="label">当前余额</view>
+          <text class="balance-amount-hero">${{balanceUsd}}</text>
+          <view class="mono accent">≈ ¥{{balanceCny}}</view>
+        </view>
+        <view class="recharge-badge-panel">
+          <view class="tiny-title muted">个人演示版</view>
+          <view class="title-md">模拟支付</view>
+        </view>
+      </view>
+
+      <view class="section-block">
+        <view class="section-head">
+          <text class="section-title">充值金额</text>
+          <text class="mono muted">最少 ¥30</text>
+        </view>
+        <view class="recharge-grid">
+          <block wx:for="{{amountOptions}}" wx:key="value">
+            <view class="recharge-chip {{selectedAmount === item.value ? 'active' : ''}}" data-value="{{item.value}}" bindtap="selectAmount">
+              <view class="recharge-chip-price">¥{{item.value}}</view>
+              <view class="recharge-chip-label">{{item.label}}</view>
+              <view wx:if="{{item.badge}}" class="recharge-chip-badge">{{item.badge}}</view>
+            </view>
+          </block>
+        </view>
+
+        <view class="form-block" style="margin-top:24rpx;">
+          <text class="form-label edit-form-label">自定义金额</text>
+          <view class="field-shell">
+            <input class="field edit-field mono" type="digit" value="{{customAmount}}" bindinput="onCustomAmountInput" placeholder="输入 30 - 50000 之间的充值金额"></input>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-block">
+        <view class="tiny-title muted">支付方式</view>
+        <view class="pay-stack" style="margin-top:16rpx;">
+          <view class="pay-option {{payment === 'wechat' ? 'selected' : ''}}" data-value="wechat" bindtap="selectPayment">
+            <view class="pay-icon wechat">▣</view>
+            <view class="pay-copy">
+              <view class="pay-line">微信支付演示</view>
+              <view class="muted">个人演示版 · 不拉起真实收银台</view>
+            </view>
+            <view class="radio"></view>
+          </view>
+          <view class="pay-option pay-option-disabled">
+            <view class="pay-icon alipay">◫</view>
+            <view class="pay-copy">
+              <view class="pay-line">支付宝</view>
+              <view class="muted">微信小程序暂未开放</view>
+            </view>
+            <view class="status-badge dark">暂未开放</view>
+          </view>
+        </view>
+        <view class="section-block" style="margin-top:20rpx; padding:22rpx;">
+          <view class="mono muted">
+            当前是个人演示版。点击充值后会走模拟微信支付成功流程，并立即给账户余额入账。后续拿到商户号后，这里可以切换成真实 <text class="accent">wx.requestPayment</text>。
+          </view>
+        </view>
+      </view>
+
+      <view class="section-block recharge-summary">
+        <view class="row-between">
+          <view>
+            <view class="tiny-title muted">预计到账</view>
+            <view class="title-lg">${{creditUsd}}</view>
+          </view>
+          <view class="recharge-summary-side">
+            <view class="mono muted">基础 ${{estimateUsd}}</view>
+            <view class="mono accent">赠送 ${{bonusUsd}}</view>
+          </view>
+        </view>
+      </view>
+
+      <view class="section-block">
+        <view class="section-head">
+          <text class="section-title">最近充值</text>
+          <text class="mono muted">最近 12 条</text>
+        </view>
+
+        <block wx:for="{{history}}" wx:key="id">
+          <view class="recharge-history-card">
+            <view class="row-between" style="align-items:flex-start;">
+              <view>
+                <view class="title-md">¥{{item.amountCny}}</view>
+                <view class="mono muted" style="margin-top:8rpx;">{{item.paymentLabel}} · {{item.createdAt.slice(0, 10)}}</view>
+              </view>
+              <view style="text-align:right;">
+                <view class="status-badge">{{item.status === 'paid' ? '已到账' : item.status}}</view>
+                <view class="accent" style="margin-top:12rpx;">+${{item.creditedUsd}}</view>
+              </view>
+            </view>
+          </view>
+        </block>
+
+        <view wx:if="{{!history.length}}" class="empty-state" style="margin-top:20rpx;">
+          暂无充值记录
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="actionbar">
+    <view class="primary-button wide-button" bindtap="submitRecharge">
+      <text wx:if="{{loading}}">充值处理中...</text>
+      <text wx:else>确认演示充值 ¥{{customAmount || selectedAmount || 0}}</text>
+    </view>
+  </view>
+</view>

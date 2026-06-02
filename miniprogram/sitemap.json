@@ -1,0 +1,9 @@
+{
+  "desc": "site map for mini program prototype",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}

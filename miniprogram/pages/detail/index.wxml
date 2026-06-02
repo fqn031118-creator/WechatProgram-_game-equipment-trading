@@ -1,0 +1,118 @@
+<view class="page-shell">
+  <view class="topbar">
+    <view class="icon-button" bindtap="goBack"><text class="icon">←</text></view>
+    <view class="topbar-center">交易所</view>
+    <view class="icon-button"><text class="icon">⤴</text></view>
+  </view>
+
+  <scroll-view scroll-y class="page-scroll">
+    <view class="page-body with-actionbar">
+      <view class="detail-hero">
+        <view class="detail-art">
+          <image wx:if="{{asset.imageUrl}}" class="detail-art-image detail-art-image-contain" src="{{asset.imageUrl}}" mode="aspectFit"></image>
+          <view wx:else class="detail-art-fallback {{asset.imageKey === 'dragon' ? 'media-dragon' : asset.imageKey === 'knife' ? 'media-knife' : asset.imageKey === 'howl' ? 'media-howl' : 'media-quantum'}}"></view>
+        </view>
+        <view class="pill purple" style="margin-top:16rpx;width:fit-content;">{{asset.rarity}}</view>
+      </view>
+
+      <view class="detail-title">
+        <view class="title-xl">{{asset.name}}</view>
+        <view class="mono muted" style="margin-top:10rpx;">ID: {{asset.id}}</view>
+      </view>
+
+      <view class="detail-grid">
+        <view class="glass-card">
+          <view class="label">磨损评级</view>
+          <view class="glass-value">{{asset.hardware.wearRating}}</view>
+        </view>
+        <view class="glass-card">
+          <view class="label">模板索引</view>
+          <view class="glass-value">{{asset.hardware.templateIndex}}</view>
+        </view>
+        <view class="glass-card wide">
+          <view class="row-between">
+            <view class="label">磨损值</view>
+            <view class="mono accent">{{asset.hardware.wearValue}}</view>
+          </view>
+          <view class="wear-bar"><view class="wear-fill"></view></view>
+          <view class="wear-scale">
+            <text>崭新</text>
+            <text>略磨</text>
+            <text>久经</text>
+            <text>破损</text>
+            <text>战痕</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="report-card">
+        <view class="row-between">
+          <view>
+            <view class="title-md">鉴定报告 <text class="accent">•</text></view>
+            <view class="mono muted" style="margin-top:10rpx;">VERIFIED AT {{asset.report.verifiedAt}}</view>
+          </view>
+          <view class="accent" style="font-size:52rpx;">🛡</view>
+        </view>
+        <view class="laser-line"></view>
+        <view class="row-between" style="align-items:flex-start;">
+          <view>
+            <view class="label">鉴定 ID</view>
+            <view class="mono" style="margin-top:10rpx;">{{asset.report.appraisalId}}</view>
+          </view>
+          <view class="report-price">
+            <view class="report-price-value">${{asset.price}}</view>
+            <view class="green" style="margin-top:10rpx;">{{asset.report.expectedMove}}</view>
+          </view>
+        </view>
+        <view class="quote-box">“{{asset.report.quote}}”</view>
+      </view>
+
+      <view class="tech-block">
+        <view class="section-title">技术数据</view>
+        <view class="tech-row"><text class="muted">架构</text><text>{{asset.specs.architecture}}</text></view>
+        <view class="tech-row"><text class="muted">显存</text><text>{{asset.specs.memory}}</text></view>
+        <view class="tech-row"><text class="muted">持有历史</text><text>{{asset.specs.ownershipHistory}}</text></view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="actionbar">
+    <view class="secondary-button">{{asset && asset.trading && asset.trading.isOwner ? '我的商品' : '联系卖家'}}</view>
+    <view
+      wx:if="{{asset && asset.trading && asset.trading.canBuy}}"
+      class="primary-button"
+      bindtap="handlePrimaryAction"
+    >
+      立即购买 · ${{asset.price}}
+    </view>
+    <view
+      wx:elif="{{asset && asset.trading && asset.trading.canList}}"
+      class="primary-button"
+      bindtap="handlePrimaryAction"
+    >
+      <text wx:if="{{actionLoading}}">上架中...</text>
+      <text wx:else>立即上架 · ¥{{asset.price}}</text>
+    </view>
+    <view
+      wx:elif="{{asset && asset.trading && asset.trading.isOwner && asset.trading.status === 'listed'}}"
+      class="primary-button"
+      style="opacity:0.65;"
+    >
+      已上架出售
+    </view>
+    <view
+      wx:elif="{{asset && asset.trading && asset.trading.isOwner && asset.trading.status === 'reviewing'}}"
+      class="primary-button"
+      style="opacity:0.65;"
+    >
+      审核中
+    </view>
+    <view
+      wx:else
+      class="primary-button"
+      style="opacity:0.65;"
+    >
+      当前不可交易
+    </view>
+  </view>
+</view>

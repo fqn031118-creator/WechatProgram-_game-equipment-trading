@@ -1,0 +1,21 @@
+{
+  "pages": [
+    "pages/login/index",
+    "pages/home/index",
+    "pages/market/index",
+    "pages/appraise/index",
+    "pages/detail/index",
+    "pages/checkout/index",
+    "pages/message/index",
+    "pages/profile/index",
+    "pages/edit/index",
+    "pages/recharge/index"
+  ],
+  "window": {
+    "backgroundColor": "#111515",
+    "backgroundTextStyle": "light",
+    "navigationStyle": "custom"
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

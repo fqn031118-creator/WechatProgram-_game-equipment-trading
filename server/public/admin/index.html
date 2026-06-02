@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vanguard Trading Admin</title>
+  <link rel="stylesheet" href="/static/admin/admin.css">
+</head>
+<body>
+  <div class="login-overlay" id="login-overlay">
+    <div class="login-card">
+      <div class="login-decoration"></div>
+      <div class="eyebrow">VANGUARD TRADING</div>
+      <h1>交易运营控制台</h1>
+      <p>登录后管理用户、商品、鉴定、订单与消息，所有操作直接写入真实数据库。</p>
+      <div class="login-grid">
+        <label>
+          <span>管理员账号</span>
+          <input id="login-username" class="field" type="text" placeholder="admin" value="admin">
+        </label>
+        <label>
+          <span>管理员密码</span>
+          <input id="login-password" class="field" type="password" placeholder="Admin@123456" value="Admin@123456">
+        </label>
+        <button class="primary-button wide-button" id="login-button" type="button">进入后台</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="editor-modal" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" id="editor-kicker">EDITOR</div>
+          <h3 id="editor-title">编辑数据</h3>
+        </div>
+        <button class="icon-ghost" id="close-editor-button" type="button">×</button>
+      </div>
+      <form id="editor-form" class="form-grid form-grid-modal"></form>
+      <div class="modal-actions">
+        <button class="ghost-button" id="cancel-editor-button" type="button">取消</button>
+        <button class="primary-button" id="save-editor-button" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay hidden" id="confirm-modal" hidden>
+    <div class="confirm-card">
+      <div class="eyebrow">CONFIRM ACTION</div>
+      <h3 id="confirm-title">确认删除</h3>
+      <p id="confirm-copy">删除后将从数据库中移除，且无法恢复。</p>
+      <div class="modal-actions">
+        <button class="ghost-button" id="cancel-confirm-button" type="button">取消</button>
+        <button class="danger-button" id="submit-confirm-button" type="button">确认删除</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <div class="brand-block">
+        <div class="brand-kicker">EXCHANGE CONTROL</div>
+        <h2>交易后台管理系统</h2>
+        <p>替换旧后台，直接接入现有服务端数据与业务接口。</p>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-tab="overview">
+          <span class="nav-title">总览</span>
+          <span class="nav-desc">核心指标与登录记录</span>
+        </button>
+        <button class="nav-item" data-tab="users">
+          <span class="nav-title">用户管理</span>
+          <span class="nav-desc">账号资料、手机、信誉</span>
+        </button>
+        <button class="nav-item" data-tab="assets">
+          <span class="nav-title">商品管理</span>
+          <span class="nav-desc">市场资产与售卖状态</span>
+        </button>
+        <button class="nav-item" data-tab="appraisals">
+          <span class="nav-title">鉴定管理</span>
+          <span class="nav-desc">审核记录与人工复核</span>
+        </button>
+        <button class="nav-item" data-tab="orders">
+          <span class="nav-title">订单管理</span>
+          <span class="nav-desc">支付流转与订单状态</span>
+        </button>
+        <button class="nav-item" data-tab="messages">
+          <span class="nav-title">站内消息</span>
+          <span class="nav-desc">公告通知与消息维护</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="session-card">
+          <div class="eyebrow">SESSION</div>
+          <div class="session-value" id="admin-session-info">未登录</div>
+        </div>
+        <button class="ghost-button wide-button" id="logout-button" type="button">退出登录</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">ADMIN CONTROL CENTER</div>
+          <h1 id="panel-title">总览</h1>
+        </div>
+        <div class="topbar-actions">
+          <div class="status-chip">
+            <span class="status-dot"></span>
+            <span>已接入真实数据</span>
+          </div>
+          <button class="ghost-button" id="refresh-button" type="button">刷新数据</button>
+        </div>
+      </header>
+
+      <section class="tab-panel active" data-panel="overview">
+        <div id="metrics-grid" class="metrics-grid"></div>
+        <div class="overview-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>最近登录</h3>
+                <p class="subtle">展示最近活跃的用户登录记录</p>
+              </div>
+            </div>
+            <div id="recent-logins" class="list-stack"></div>
+          </section>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>后台说明</h3>
+                <p class="subtle">当前后台能力说明</p>
+              </div>
+            </div>
+            <div class="notes-list">
+              <div class="note-item">已接通用户、商品、鉴定、订单、消息五类真实 CRUD。</div>
+              <div class="note-item">删除操作带二次确认，避免误删。</div>
+              <div class="note-item">所有管理页支持搜索、筛选与分页。</div>
+              <div class="note-item">旧 `/admin` 页面已被这套新后台替换。</div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="tab-panel" data-panel="users">
+        <section class="panel">
+          <div class="panel-head panel-head-stack">
+            <div>
+              <h3>用户列表</h3>
+              <p class="subtle">支持新增、编辑、删除、搜索、筛选和分页</p>
+            </div>
+            <div class="toolbar">
+              <input class="field toolbar-search" id="users-search" type="search" placeholder="搜索用户名 / 昵称 / 手机号">
+              <select class="field toolbar-select" id="users-filter">
+                <option value="all">全部状态</option>
+                <option value="verified">已验证手机</option>
+                <option value="unverified">未验证手机</option>
+              </select>
+              <button class="primary-button" id="create-user-button" type="button">新增用户</button>
+            </div>
+          </div>
+          <div id="users-table" class="table-wrap"></div>
+          <div class="pagination" id="users-pagination"></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" data-panel="assets">
+        <section class="panel">
+          <div class="panel-head panel-head-stack">
+            <div>
+              <h3>商品列表</h3>
+              <p class="subtle">接入市场商品真实数据，支持结构化维护</p>
+            </div>
+            <div class="toolbar">
+              <input class="field toolbar-search" id="assets-search" type="search" placeholder="搜索商品名称 / ID / 游戏">
+              <select class="field toolbar-select" id="assets-filter">
+                <option value="all">全部状态</option>
+                <option value="draft">草稿</option>
+                <option value="listed">已上架</option>
+                <option value="sold">已售出</option>
+                <option value="offline">已下架</option>
+              </select>
+              <button class="primary-button" id="create-asset-button" type="button">新增商品</button>
+            </div>
+          </div>
+          <div id="assets-table" class="table-wrap"></div>
+          <div class="pagination" id="assets-pagination"></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" data-panel="appraisals">
+        <section class="panel">
+          <div class="panel-head panel-head-stack">
+            <div>
+              <h3>鉴定列表</h3>
+              <p class="subtle">支持审核状态维护与摘要更新</p>
+            </div>
+            <div class="toolbar">
+              <input class="field toolbar-search" id="appraisals-search" type="search" placeholder="搜索鉴定单 / 装备名 / 用户">
+              <select class="field toolbar-select" id="appraisals-filter">
+                <option value="all">全部状态</option>
+                <option value="completed">已完成</option>
+                <option value="expert_review">待复核</option>
+                <option value="rejected">已驳回</option>
+              </select>
+              <button class="primary-button" id="create-appraisal-button" type="button">新增鉴定</button>
+            </div>
+          </div>
+          <div id="appraisals-table" class="table-wrap"></div>
+          <div class="pagination" id="appraisals-pagination"></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" data-panel="orders">
+        <section class="panel">
+          <div class="panel-head panel-head-stack">
+            <div>
+              <h3>订单列表</h3>
+              <p class="subtle">支持支付状态变更与订单删除</p>
+            </div>
+            <div class="toolbar">
+              <input class="field toolbar-search" id="orders-search" type="search" placeholder="搜索订单号 / 商品名 / 商品ID">
+              <select class="field toolbar-select" id="orders-filter">
+                <option value="all">全部状态</option>
+                <option value="pending">待支付</option>
+                <option value="paid">已支付</option>
+                <option value="fulfilled">已完成</option>
+                <option value="cancelled">已取消</option>
+              </select>
+              <button class="primary-button" id="create-order-button" type="button">新增订单</button>
+            </div>
+          </div>
+          <div id="orders-table" class="table-wrap"></div>
+          <div class="pagination" id="orders-pagination"></div>
+        </section>
+      </section>
+
+      <section class="tab-panel" data-panel="messages">
+        <section class="panel">
+          <div class="panel-head panel-head-stack">
+            <div>
+              <h3>站内消息</h3>
+              <p class="subtle">支持运营消息管理</p>
+            </div>
+            <div class="toolbar">
+              <input class="field toolbar-search" id="messages-search" type="search" placeholder="搜索消息标题 / 正文">
+              <button class="primary-button" id="create-message-button" type="button">新增消息</button>
+            </div>
+          </div>
+          <div id="messages-table" class="table-wrap"></div>
+          <div class="pagination" id="messages-pagination"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="/static/admin/admin.js"></script>
+</body>
+</html>
